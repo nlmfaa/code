@@ -1,0 +1,1095 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Access | SRI Seremban</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #00dfa0;
+    --green-soft: #78f5c5;
+    --emerald: #087c5a;
+    --gold: #d8bd78;
+    --gold-light: #f4e4b5;
+    --white: #f4fff9;
+    --muted: rgba(226,255,243,.48);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    background:
+        radial-gradient(ellipse at 20% 45%, rgba(0,175,120,.15), transparent 38%),
+        radial-gradient(ellipse at 85% 15%, rgba(216,189,120,.07), transparent 35%),
+        linear-gradient(135deg, #020f0c, #06251c 50%, #020e0b);
+}
+
+/* BACKGROUND */
+
+.background-grid {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .12;
+    background-image:
+        linear-gradient(rgba(0,217,154,.18) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,217,154,.18) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+}
+
+.background-glow {
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(110px);
+    pointer-events: none;
+    opacity: .16;
+}
+
+.glow-one {
+    background: #00d99a;
+    top: -260px;
+    left: -150px;
+}
+
+.glow-two {
+    background: #b89a52;
+    bottom: -300px;
+    right: -100px;
+}
+
+.scan-line {
+    position: fixed;
+    width: 100%;
+    height: 1px;
+    top: 0;
+    left: 0;
+    background: linear-gradient(90deg, transparent, rgba(0,217,154,.28), transparent);
+    box-shadow: 0 0 15px rgba(0,217,154,.3);
+    animation: scan 9s linear infinite;
+    pointer-events: none;
+    opacity: .35;
+}
+
+@keyframes scan {
+    from { top: -2%; }
+    to { top: 102%; }
+}
+
+/* ADMIN */
+
+.admin-trigger {
+    position: fixed;
+    top: 22px;
+    right: 25px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(216,189,120,.3);
+    border-radius: 50%;
+    background: rgba(216,189,120,.06);
+    color: var(--gold);
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 10;
+    transition: .25s;
+}
+
+.admin-trigger:hover {
+    background: rgba(216,189,120,.18);
+    box-shadow: 0 0 20px rgba(216,189,120,.18);
+    transform: rotate(35deg);
+}
+
+/* MAIN LAYOUT */
+
+.main {
+    position: relative;
+    z-index: 2;
+    width: min(1120px, 94vw);
+    display: grid;
+    grid-template-columns: 1fr 470px;
+    align-items: center;
+    gap: 65px;
+    padding: 35px 15px;
+}
+
+/* LEFT SIDE */
+
+.event-side {
+    position: relative;
+    padding: 15px 0 15px 20px;
+}
+
+.event-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
+
+.event-label::before {
+    content: "";
+    width: 27px;
+    height: 1px;
+    background: var(--gold);
+    box-shadow: 0 0 8px var(--gold);
+}
+
+.event-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 5.5vw, 72px);
+    font-weight: 600;
+    line-height: .98;
+    letter-spacing: 1px;
+    color: var(--white);
+}
+
+.event-title span {
+    display: block;
+    color: var(--gold-light);
+    font-style: italic;
+}
+
+.event-description {
+    margin-top: 23px;
+    color: rgba(235,255,246,.58);
+    font-size: 11px;
+    line-height: 1.9;
+    letter-spacing: 1.5px;
+    max-width: 390px;
+}
+
+.date-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 17px;
+    margin-top: 37px;
+    padding: 13px 19px;
+    border: 1px solid rgba(216,189,120,.3);
+    border-radius: 12px;
+    background: linear-gradient(110deg, rgba(216,189,120,.10), rgba(216,189,120,.025));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+}
+
+.date-number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 30px;
+    color: var(--gold-light);
+    font-weight: 600;
+}
+
+.date-details {
+    text-align: left;
+    border-left: 1px solid rgba(216,189,120,.3);
+    padding-left: 15px;
+}
+
+.date-details strong {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold);
+}
+
+.date-details small {
+    display: block;
+    margin-top: 5px;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 2px;
+}
+
+/* DIGITAL ORBIT */
+
+.orbit-area {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    right: 0;
+    bottom: -65px;
+    opacity: .62;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.orbit {
+    position: absolute;
+    border: 1px solid rgba(0,217,154,.23);
+    border-radius: 50%;
+}
+
+.orbit.one {
+    width: 150px;
+    height: 150px;
+    animation: rotate 20s linear infinite;
+}
+
+.orbit.two {
+    width: 115px;
+    height: 115px;
+    border-color: rgba(216,189,120,.32);
+    animation: rotate 15s linear infinite reverse;
+}
+
+.orbit.three {
+    width: 75px;
+    height: 75px;
+    border-style: dashed;
+    animation: rotate 25s linear infinite;
+}
+
+.orbit.one::before,
+.orbit.two::before {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 12px var(--green);
+    top: 18px;
+    left: 18px;
+}
+
+.orbit.two::before {
+    background: var(--gold);
+    box-shadow: 0 0 12px var(--gold);
+    top: 15px;
+    left: 83px;
+}
+
+.orbit-center {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--gold-light);
+    text-shadow: 0 0 15px rgba(216,189,120,.5);
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+/* RIGHT ACCESS PANEL */
+
+.access-panel {
+    position: relative;
+    width: 100%;
+    padding: 29px 32px 25px;
+    border: 1px solid rgba(0,217,154,.24);
+    border-radius: 23px;
+    background:
+        linear-gradient(145deg, rgba(12,57,43,.91), rgba(3,22,18,.96));
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.42),
+        inset 0 1px 0 rgba(255,255,255,.07),
+        0 0 45px rgba(0,217,154,.055);
+    overflow: hidden;
+}
+
+.access-panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    width: 76%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--green), transparent);
+    box-shadow: 0 0 18px var(--green);
+}
+
+.panel-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.panel-heading {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--green-soft);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .3; }
+}
+
+.instruction {
+    text-align: center;
+    color: rgba(235,255,246,.53);
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+/* DISPLAY */
+
+.code-display {
+    width: 100%;
+    min-height: 67px;
+    padding: 10px;
+    border: 1px solid rgba(0,217,154,.28);
+    border-radius: 12px;
+    background:
+        linear-gradient(110deg, rgba(0,0,0,.35), rgba(0,217,154,.035));
+    box-shadow: inset 0 0 25px rgba(0,217,154,.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    margin-bottom: 19px;
+}
+
+.code-character {
+    width: 35px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 2px solid rgba(0,217,154,.3);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--green);
+    text-shadow: 0 0 12px rgba(0,217,154,.7);
+    transition: .2s;
+}
+
+.code-character.filled {
+    border-color: var(--gold);
+    color: var(--gold-light);
+    text-shadow: 0 0 14px rgba(216,189,120,.5);
+}
+
+/* KEYPAD */
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 340px;
+    margin: 0 auto;
+}
+
+.key {
+    height: 48px;
+    border: 1px solid rgba(0,217,154,.17);
+    border-radius: 10px;
+    background: linear-gradient(145deg, rgba(0,217,154,.075), rgba(0,0,0,.12));
+    color: rgba(239,255,248,.92);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.key:hover, .key:active {
+    background: rgba(0,217,154,.2);
+    border-color: var(--green);
+    color: white;
+    box-shadow: 0 0 18px rgba(0,217,154,.14);
+    transform: translateY(-2px);
+}
+
+.key.zero {
+    grid-column: 2;
+}
+
+/* ACTIONS */
+
+.action-row {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 11px;
+    margin-top: 16px;
+}
+
+.action-btn {
+    height: 45px;
+    border-radius: 9px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.clear-btn {
+    color: rgba(255,255,255,.72);
+    background: rgba(255,255,255,.025);
+    border: 1px solid rgba(255,255,255,.16);
+}
+
+.clear-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.unlock-btn {
+    color: #08251b;
+    border: 1px solid var(--gold);
+    background: linear-gradient(110deg, #b89a52, #f3dda0, #c6a75e);
+    box-shadow: 0 5px 20px rgba(216,189,120,.13);
+}
+
+.unlock-btn:hover {
+    box-shadow: 0 0 25px rgba(216,189,120,.3);
+    transform: translateY(-2px);
+}
+
+.message {
+    min-height: 16px;
+    margin-top: 17px;
+    text-align: center;
+    color: rgba(255,255,255,.42);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.message.error { color: #ff8585; }
+.message.success { color: var(--green); }
+
+/* BOTTOM FOOTER */
+
+.bottom-footer {
+    position: fixed;
+    bottom: 17px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: rgba(226,255,243,.25);
+    font-size: 8px;
+    letter-spacing: 2.5px;
+    z-index: 2;
+}
+
+.bottom-footer span {
+    color: var(--gold);
+}
+
+/* ADMIN MODAL */
+
+.admin-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgba(0,0,0,.88);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.admin-box {
+    width: min(430px, 95vw);
+    padding: 28px;
+    border: 1px solid rgba(0,217,154,.35);
+    border-radius: 17px;
+    background: #08271e;
+    box-shadow: 0 20px 70px #000;
+}
+
+.admin-box h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--gold);
+    font-size: 16px;
+    margin-bottom: 22px;
+    letter-spacing: 2px;
+}
+
+.admin-box label {
+    display: block;
+    text-align: left;
+    color: rgba(255,255,255,.7);
+    font-size: 10px;
+    margin: 14px 0 7px;
+}
+
+.admin-box input {
+    width: 100%;
+    padding: 12px;
+    color: white;
+    background: rgba(0,0,0,.3);
+    border: 1px solid rgba(0,217,154,.25);
+    border-radius: 7px;
+    outline: none;
+}
+
+.admin-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.admin-buttons button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 700;
+    border: none;
+}
+
+.save-btn {
+    background: var(--gold);
+    color: #08271e;
+}
+
+.cancel-btn {
+    background: rgba(255,255,255,.1);
+    color: white;
+}
+
+/* VIDEO */
+
+.video-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    background: #000;
+    align-items: center;
+    justify-content: center;
+}
+
+.video-frame {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.video-frame video,
+.video-frame iframe {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border: none;
+    background: #000;
+}
+
+.play-fallback {
+    position: absolute;
+    z-index: 2;
+    display: none;
+    text-align: center;
+    background: rgba(0,0,0,.88);
+    padding: 25px;
+    border-radius: 12px;
+    color: white;
+}
+
+.play-fallback button {
+    margin-top: 15px;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 7px;
+    background: var(--gold);
+    color: #09271e;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.close-video {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    z-index: 5;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 50%;
+    background: rgba(0,0,0,.5);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .main {
+        grid-template-columns: .9fr 1.1fr;
+        gap: 28px;
+    }
+
+    .event-title {
+        font-size: 48px;
+    }
+
+    .orbit-area {
+        opacity: .3;
+        right: -30px;
+    }
+
+    .access-panel {
+        padding: 25px 22px;
+    }
+}
+
+@media (max-width: 650px) {
+    body {
+        overflow-y: auto;
+        min-height: 100vh;
+    }
+
+    .main {
+        width: 100%;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 75px 18px 55px;
+    }
+
+    .event-side {
+        text-align: center;
+        padding: 0;
+    }
+
+    .event-label {
+        margin-bottom: 15px;
+    }
+
+    .event-title {
+        font-size: 43px;
+    }
+
+    .event-description {
+        margin: 13px auto 0;
+        font-size: 9px;
+    }
+
+    .date-card {
+        margin-top: 18px;
+    }
+
+    .orbit-area {
+        display: none;
+    }
+
+    .access-panel {
+        max-width: 470px;
+        margin: auto;
+    }
+
+    .bottom-footer {
+        position: relative;
+        bottom: auto;
+        padding: 0 0 15px;
+    }
+
+    .admin-trigger {
+        top: 14px;
+        right: 15px;
+    }
+}
+
+@media (max-height: 720px) and (min-width: 651px) {
+    .main {
+        transform: scale(.88);
+        width: min(1250px, 108vw);
+    }
+
+    .bottom-footer {
+        bottom: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-grid"></div>
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+<div class="scan-line"></div>
+
+<button class="admin-trigger" onclick="openAdmin()" title="Admin Settings">⚙</button>
+
+<main class="main">
+
+    <!-- LEFT EVENT SECTION -->
+    <section class="event-side">
+
+        <div class="event-label">
+            PELANCARAN PERASMIAN
+        </div>
+
+        <h1 class="event-title">
+             MAJLIS ANUGERAH 
+            <span>KECEMERLANGAN 2026.</span>
+        </h1>
+
+        <p class="event-description">
+            CELEBRATING ACHIEVEMENT, DEDICATION
+            AND THE PURSUIT OF EXCELLENCE.
+        </p>
+
+        <div class="date-card">
+            <div class="date-number">04</div>
+
+            <div class="date-details">
+                <strong>DECEMBER 2026</strong>
+                <small>SRI SEREMBAN</small>
+            </div>
+        </div>
+
+        <div class="orbit-area">
+            <div class="orbit one"></div>
+            <div class="orbit two"></div>
+            <div class="orbit three"></div>
+            <div class="orbit-center">2026</div>
+        </div>
+
+    </section>
+
+    <!-- RIGHT ACCESS SECTION -->
+    <section class="access-panel">
+
+        <div class="panel-top">
+            <div class="panel-heading">SYSTEM ACCESS</div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                SYSTEM ONLINE
+            </div>
+        </div>
+
+        <p class="instruction">
+            ENTER YOUR 6-DIGIT ACCESS CODE
+        </p>
+
+        <div class="code-display" id="codeDisplay">
+            <span class="code-character"></span>
+            <span class="code-character"></span>
+            <span class="code-character"></span>
+            <span class="code-character"></span>
+            <span class="code-character"></span>
+            <span class="code-character"></span>
+        </div>
+
+        <div class="keypad" id="keypad"></div>
+
+        <div class="action-row">
+            <button class="action-btn clear-btn" onclick="clearCode()">
+                CLEAR
+            </button>
+
+            <button class="action-btn unlock-btn" onclick="verifyCode()">
+                UNLOCK ACCESS&nbsp; →
+            </button>
+        </div>
+
+        <div class="message" id="message">
+            SYSTEM READY — AWAITING ACCESS CODE
+        </div>
+
+    </section>
+
+</main>
+
+<div class="bottom-footer">
+    <span>SECURE DIGITAL SYSTEM</span>
+    &nbsp; | &nbsp;
+    SRI SEREMBAN
+    &nbsp; | &nbsp;
+    EST. 2026
+</div>
+
+<!-- ADMIN SETTINGS -->
+<div class="admin-modal" id="adminModal">
+    <div class="admin-box">
+
+        <h2>SYSTEM SETTINGS</h2>
+
+        <label>EVENT TITLE</label>
+        <input id="eventTitle"
+               value="MAJLIS ANUGERAH KECEMERLANGAN 2026">
+
+        <label>ACCESS CODE (6 DIGITS)</label>
+        <input id="adminCode"
+               type="text"
+               inputmode="numeric"
+               maxlength="6"
+               value="041226">
+
+        <label>VIDEO URL / FILE NAME</label>
+        <input id="videoURL" value="gimik code.mp4">
+
+        <div class="admin-buttons">
+            <button class="cancel-btn" onclick="closeAdmin()">CANCEL</button>
+            <button class="save-btn" onclick="saveSettings()">SAVE SETTINGS</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- VIDEO -->
+<div class="video-modal" id="videoModal">
+
+    <button class="close-video" onclick="closeVideo()">×</button>
+
+    <div class="video-frame" id="videoFrame">
+
+        <video id="ceremonyVideo"
+               controls
+               playsinline
+               preload="auto"></video>
+
+        <div class="play-fallback" id="playFallback">
+            <div>VIDEO READY</div>
+            <button onclick="playCeremony()">PLAY CEREMONY VIDEO</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+let secretCode = "041226";
+let videoSource = "gimik code.mp4";
+let eventName = "MAJLIS ANUGERAH KECEMERLANGAN 2026";
+let enteredCode = "";
+
+const keypad = document.getElementById("keypad");
+const message = document.getElementById("message");
+const video = document.getElementById("ceremonyVideo");
+
+function createKeypad() {
+    keypad.innerHTML = "";
+
+    const numbers = ["1","2","3","4","5","6","7","8","9","0"];
+
+    numbers.forEach(number => {
+        const key = document.createElement("button");
+
+        key.className = "key" + (number === "0" ? " zero" : "");
+        key.textContent = number;
+        key.type = "button";
+
+        key.onclick = () => addDigit(number);
+
+        keypad.appendChild(key);
+    });
+}
+
+function addDigit(number) {
+    if (enteredCode.length >= 6) return;
+
+    enteredCode += number;
+    updateDisplay();
+
+    message.textContent = "ACCESS CODE ENTERED";
+    message.className = "message";
+
+    if (enteredCode.length === 6) {
+        setTimeout(verifyCode, 250);
+    }
+}
+
+function updateDisplay() {
+    const characters = document.querySelectorAll(".code-character");
+
+    characters.forEach((element, index) => {
+        element.textContent = enteredCode[index] || "";
+        element.classList.toggle("filled", index < enteredCode.length);
+    });
+}
+
+function clearCode() {
+    enteredCode = "";
+    updateDisplay();
+
+    message.textContent = "SYSTEM READY — AWAITING ACCESS CODE";
+    message.className = "message";
+}
+
+function verifyCode() {
+    if (enteredCode.length !== 6) {
+        message.textContent = "PLEASE ENTER ALL 6 DIGITS";
+        message.className = "message error";
+        return;
+    }
+
+    if (enteredCode === secretCode) {
+        message.textContent = "ACCESS GRANTED";
+        message.className = "message success";
+
+        setTimeout(showCeremonyVideo, 500);
+
+    } else {
+        message.textContent = "INVALID CODE — PLEASE TRY AGAIN";
+        message.className = "message error";
+
+        setTimeout(clearCode, 1000);
+    }
+}
+
+function showCeremonyVideo() {
+    const modal = document.getElementById("videoModal");
+    const fallback = document.getElementById("playFallback");
+    const frame = document.getElementById("videoFrame");
+
+    modal.style.display = "flex";
+    fallback.style.display = "none";
+
+    if (videoSource.includes("youtube.com") || videoSource.includes("youtu.be")) {
+        video.pause();
+        video.style.display = "none";
+
+        let id = "";
+
+        if (videoSource.includes("youtu.be/")) {
+            id = videoSource.split("youtu.be/")[1].split(/[?&]/)[0];
+        } else {
+            id = new URL(videoSource).searchParams.get("v") || "";
+        }
+
+        frame.querySelectorAll("iframe").forEach(el => el.remove());
+
+        const iframe = document.createElement("iframe");
+        iframe.src = "https://www.youtube.com/embed/" +
+            encodeURIComponent(id) + "?autoplay=1&controls=0&rel=0";
+
+        iframe.allow = "autoplay; fullscreen";
+        iframe.allowFullscreen = true;
+
+        frame.appendChild(iframe);
+        return;
+    }
+
+    frame.querySelectorAll("iframe").forEach(el => el.remove());
+
+    video.style.display = "block";
+    video.src = videoSource;
+    video.load();
+
+    const playPromise = video.play();
+
+    if (playPromise !== undefined) {
+        playPromise.catch(() => {
+            fallback.style.display = "block";
+        });
+    }
+}
+
+function playCeremony() {
+    document.getElementById("playFallback").style.display = "none";
+
+    video.play().catch(() => {
+        document.getElementById("playFallback").style.display = "block";
+    });
+}
+
+function closeVideo() {
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+
+    document.getElementById("videoFrame")
+        .querySelectorAll("iframe")
+        .forEach(el => el.remove());
+
+    document.getElementById("videoModal").style.display = "none";
+
+    clearCode();
+}
+
+function openAdmin() {
+    document.getElementById("eventTitle").value = eventName;
+    document.getElementById("adminCode").value = secretCode;
+    document.getElementById("videoURL").value = videoSource;
+
+    document.getElementById("adminModal").style.display = "flex";
+}
+
+function closeAdmin() {
+    document.getElementById("adminModal").style.display = "none";
+}
+
+function saveSettings() {
+    const newCode = document.getElementById("adminCode").value.trim();
+    const newVideo = document.getElementById("videoURL").value.trim();
+    const newTitle = document.getElementById("eventTitle").value.trim();
+
+    if (!/^\d{6}$/.test(newCode)) {
+        alert("Access code must contain exactly 6 digits.");
+        return;
+    }
+
+    if (!newVideo) {
+        alert("Please enter a video URL or file name.");
+        return;
+    }
+
+    secretCode = newCode;
+    videoSource = newVideo;
+    eventName = newTitle || eventName;
+
+    document.querySelector(".event-description").textContent = eventName;
+
+    enteredCode = "";
+    updateDisplay();
+
+    closeAdmin();
+
+    message.textContent = "SETTINGS UPDATED";
+    message.className = "message success";
+}
+
+createKeypad();
+</script>
+
+</body>
+</html>
